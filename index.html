@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Виселица | Hangman</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="site-header">
+    <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-skull"></i></div>
+        <div class="logo-text">ВИСЕЛИЦА</div>
+    </div>
+    <div class="nav-bar">
+        <button class="nav-btn" data-page="home"><i class="fas fa-home"></i> Главная</button>
+        <button class="nav-btn" data-page="gallery"><i class="fas fa-images"></i> Галерея</button>
+        <button class="nav-btn" data-page="game"><i class="fas fa-gamepad"></i> Играть</button>
+        <button class="nav-btn" data-page="contacts"><i class="fas fa-envelope"></i> Контакты</button>
+    </div>
+    <button id="globalThemeToggle" class="theme-switch-btn"><i class="fas fa-sun"></i> <span id="themeText">Тёмная</span></button>
+</div>
+
+<div class="content-container">
+    
+    <div id="homePage" class="page active-page">
+        <div class="glass-card hero-card-full">
+            <div class="hero-gif-bg">
+                <img src="https://img.sanishtech.com/u/a5fd481f9ff8c306ffdbc52b04679050.gif" alt="Neon animation" class="hero-gif">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content-full">
+                <h1> Добро пожаловать в «Виселицу»</h1>
+                <p>Классическая игра на угадывание слов в киберпанк-стиле. Испытай свой словарный запас и не дай человечку повиснуть!</p>
+                <button class="btn-neon" id="quickPlayBtn"><i class="fas fa-play"></i> Начать игру</button>
+            </div>
+        </div>
+
+        <div class="glass-card stats-animated-card" id="statsCard">
+            <div class="stats-bg-layer"></div>
+            <div class="stats-content">
+                <h2><i class="fas fa-chart-line"></i>  Твоя статистика</h2>
+                <div class="stats-counters">
+                    <div class="stat-box wins-box">
+                        <div class="stat-icon"></div>
+                        <div class="stat-value"><span id="statWins">0</span></div>
+                        <div class="stat-label">ПОБЕД</div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    <div class="stat-box losses-box">
+                        <div class="stat-icon"></div>
+                        <div class="stat-value"><span id="statLosses">0</span></div>
+                        <div class="stat-label">ПОРАЖЕНИЙ</div>
+                        <div class="stat-glow"></div>
+                    </div>
+                </div>
+                <button id="resetStatsBtn" class="btn-neon reset-stats-btn"><i class="fas fa-trash-alt"></i> Сбросить статистику</button>
+            </div>
+        </div>
+
+        <div class="glass-card rules-animated-card" id="rulesCard">
+            <div class="rules-bg-layer"></div>
+            <div class="rules-content">
+                <h2><i class="fas fa-list-check"></i>  Правила игры</h2>
+                <div class="rules-stats-grid">
+                    <div class="rule-stat"><div class="rule-stat-icon"></div><div class="rule-stat-number"><span id="totalWordsCount">0</span></div><div class="rule-stat-label">всего слов</div></div>
+                    <div class="rule-stat"><div class="rule-stat-icon"></div><div class="rule-stat-number"><span id="totalCategoriesCount">0</span></div><div class="rule-stat-label">категорий</div></div>
+                    <div class="rule-stat"><div class="rule-stat-icon"></div><div class="rule-stat-number"><span id="maxMistakesCount">6</span></div><div class="rule-stat-label">макс. ошибок</div></div>
+                    <div class="rule-stat"><div class="rule-stat-icon"></div><div class="rule-stat-number"><span id="hintCount">1</span></div><div class="rule-stat-label">подсказка</div></div>
+                </div>
+                <ul class="rules-list">
+                    <li><i class="fas fa-check-circle rule-icon"></i> Компьютер загадывает слово из выбранной категории</li>
+                    <li><i class="fas fa-check-circle rule-icon"></i> Нажимай на буквы (или клавиши на клавиатуре)</li>
+                    <li><i class="fas fa-skull rule-icon"></i> Каждая ошибка рисует часть виселицы – максимум <strong class="neon-text">6</strong> ошибок</li>
+                    <li><i class="fas fa-trophy rule-icon"></i> Если угадал слово — победа! Статистика сохраняется</li>
+                    <li><i class="fas fa-lightbulb rule-icon"></i> Можно использовать <strong class="neon-text">1</strong> подсказку за игру</li>
+                </ul>
+                <div class="rules-tip"><i class="fas fa-star"></i> Совет: начинайте с самых популярных букв: <strong>А, О, Е, И, Н, Т</strong></div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="galleryPage" class="page">
+        <div class="glass-card">
+            <h2><i class="fas fa-camera-retro"></i> Галерея этапов виселицы</h2>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </div>
+
+  
+    <div id="gamePage" class="page">
+        <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap;">
+                <h2><i class="fas fa-dice-d6"></i> Виселица · Хардкор</h2>
+                <select id="categorySelect" class="category-select">
+                    <option value="animals">🐾 Животные</option>
+                    <option value="space">🚀 Космос</option>
+                    <option value="it">💻 IT</option>
+                    <option value="movies">🎬 Кино</option>
+                </select>
+            </div>
+            <div class="game-layout">
+                <div class="hangman-box">
+                    <canvas id="hangmanCanvas" width="400" height="400"></canvas>
+                    <p>Ошибок: <span id="wrongCounter">0</span> / 6</p>
+                </div>
+                <div class="word-box">
+                    <div class="word-display" id="wordDisplay">_ _ _ _</div>
+                    <div id="keyboardContainer" class="keyboard-grid"></div>
+                    <div style="display: flex; gap: 15px; justify-content: center;">
+                        <button id="hintBtn" class="btn-neon"><i class="fas fa-lightbulb"></i> Подсказка</button>
+                        <button id="newGameBtn" class="btn-neon"><i class="fas fa-sync-alt"></i> Новая игра</button>
+                    </div>
+                    <div id="gameMessage" class="game-message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="contactsPage" class="page">
+        <div class="glass-card contacts-large">
+            <h2><i class="fas fa-user-astronaut"></i> Контактная информация</h2>
+            <div class="contacts-large-grid">
+                <div class="contact-info-large">
+                    <div class="contact-avatar"><i class="fas fa-skull fa-4x"></i></div>
+                    <h3>mytex</h3>
+                   
+                    <p><i class="fas fa-envelope"></i> mytexsss@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Россия</p>
+                    <div class="social-links">
+                        <h4><i class="fab fa-telegram"></i> Соцсети</h4>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-vk fa-2x"></i></a>
+                            <a href="#"><i class="fab fa-telegram fa-2x"></i></a>
+                            <a href="#"><i class="fab fa-github fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-large">
+                    <h3><i class="fas fa-paper-plane"></i> Написать сообщение</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Ваше имя *" required>
+                        <input type="email" placeholder="Email *" required>
+                        <input type="text" placeholder="Тема сообщения">
+                        <textarea rows="5" placeholder="Ваше сообщение *" required></textarea>
+                        <label class="checkbox-label"><input type="checkbox" required> Я согласен на обработку данных</label>
+                        <button class="btn-neon" type="submit">Отправить сообщение <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="faq-block">
+                <h3><i class="fas fa-question-circle"></i> Часто задаваемые вопросы</h3>
+                <div class="faq-grid">
+                    <div class="faq-item"><strong>Как играть?</strong> – Выбирай категорию, нажимай на буквы.</div>
+                    <div class="faq-item"><strong>Сохраняется ли прогресс?</strong> – Да, через localStorage.</div>
+                    <div class="faq-item"><strong>Сколько слов в игре?</strong> – Более 28 слов в 4 категориях.</div>
+                    <div class="faq-item"><strong>Можно играть с клавиатуры?</strong> – Да, поддерживаются физические клавиши.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 mytex | Виселица | Все права защищены</p>
+</footer>
+
+
+
+<div id="gameOverlay" class="game-overlay">
+    <div class="popup-container">
+        <div class="popup-content">
+            <div class="popup-title" id="popupTitle">Вы проиграли :( </div>
+            <div class="popup-word-animation" id="popupWordAnimation">
+                <span class="letter-anim">П</span>
+                <span class="letter-anim">О</span>
+                <span class="letter-anim">Р</span>
+                <span class="letter-anim">А</span>
+                <span class="letter-anim">Ж</span>
+                <span class="letter-anim">Е</span>
+                <span class="letter-anim">Н</span>
+                <span class="letter-anim">И</span>
+                <span class="letter-anim">Е</span>
+            </div>
+            <button id="popupPlayAgainBtn" class="popup-btn">Играть снова</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
